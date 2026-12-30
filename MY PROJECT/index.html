@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeFinder | Real Estate Listings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="left"><button id="themeBtn" class="save-btn" type="button"></button><a class="brand" href="#">Home<span>Finder</span></a></div>
+    <nav><a href="#listings">Properties</a><a href="#about">About</a></nav>
+    <button id="ordersBtn" class="save-btn" type="button">Details (0)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Find a place<br>to call <span>home.</span></h1>
+        <p class="hero-copy">Browse homes and get in touch with the owners directly.</p>
+        <a class="primary-btn" href="#listings">Explore properties ↓</a>
+      </div>
+      <div class="hero-note">
+        <div id="houseBtn"><img id="houseImg" alt=""><span id="houseName"></span></div>
+        <p>Homes across<br><strong>Coimbatore · Chennai · Madurai · Thanjavur</strong></p>
+      </div>
+    </section>
+
+    <section class="listing-section" id="listings">
+      <div class="section-heading">
+        <div><h2>Explore listings</h2></div>
+        <p id="resultCount" class="result-count">20 properties</p>
+      </div>
+
+      <div id="cityChips" class="chips" role="group" aria-label="City"></div>
+
+      <div class="filters">
+        <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search by area or property name"></label>
+        <select id="cityFilter" hidden aria-label="Filter by city">
+          <option value="all">All cities</option>
+          <option value="Coimbatore">Coimbatore</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Madurai">Madurai</option>
+          <option value="Thanjavur">Thanjavur</option>
+        </select>
+        <select id="typeFilter" aria-label="Filter by property type">
+          <option value="all">All property types</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Independent House">Independent house</option>
+          <option value="Villa">Villa</option>
+        </select>
+      </div>
+
+      <div class="filters">
+        <select id="budgetFilter" aria-label="Budget"><option value="99999">Any budget</option><option value="50">Under ₹50 Lakhs</option><option value="75">Under ₹75 Lakhs</option><option value="100">Under ₹1 Crore</option></select>
+        <select id="sortBy" aria-label="Sort"><option value="">Sort by</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+        <button id="savedBtn" class="save-btn">♥ Saved (0)</button>
+      </div>
+
+      <div class="property-grid" id="propertyGrid"></div>
+      <p id="emptyMessage" class="empty-message" hidden>No properties found. Try another search.</p>
+    </section>
+
+    <section class="about" id="about">
+      <div><h2>Property search,<br>kept simple.</h2></div>
+      <p>This is a small front-end project made with HTML, CSS and JavaScript. Use the search and filters to explore sample property listings. The owner details shown here are demo details for practice.</p>
+    </section>
+  </main>
+
+  <footer><span>HomeFinder</span><span>Student front-end project · 2026</span></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" aria-labelledby="modalTitle">
+      <button class="close-btn" id="closeModal" >← Back to homes</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalLocation" class="modal-location"></p>
+      <p id="modalDescription"></p>
+      <div class="gallery">
+        <div class="stage"><img id="mainPhoto" alt=""><button id="prevPhoto" aria-label="Previous photo">‹</button><button id="nextPhoto" aria-label="Next photo">›</button><span id="photoLabel"></span></div>
+        <div id="thumbs" class="thumbs"></div>
+        <p class="demo-note">Sample photos, not the actual property.</p>
+      </div>
+      <div class="owner-box emi">
+        <h3>Monthly EMI estimate</h3>
+        <label>Down payment <b id="downOut"></b><input id="down" type="range" min="10" max="60" step="5" value="20"></label>
+        <label>Interest rate <b id="rateOut"></b><input id="rate" type="range" min="7" max="12" step="0.1" value="8.5"></label>
+        <label>Loan period <b id="yearsOut"></b><input id="years" type="range" min="5" max="30" value="20"></label>
+        <p class="emi-total" id="emiOut" aria-live="polite"></p>
+      </div>
+      <div class="owner-box">
+        <h3>Owner contact</h3>
+        <p><strong>Name:</strong> <span id="modalOwner"></span></p>
+        <p><strong>Email:</strong> <a id="modalEmail"></a></p>
+        <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+      </div>
+      <form id="buyerForm" class="owner-box">
+        <h3>Your details</h3>
+        <label>Name <input id="buyerName" required pattern=".*\S.*" autocomplete="name"></label>
+        <label>Phone <input id="buyerPhone" type="tel" required pattern="[0-9+ ]{10,15}" title="10 to 15 digits" autocomplete="tel"></label>
+        <label>Email <input id="buyerEmail" type="email" required autocomplete="email"></label>
+      </form>
+      <button id="buyBtn" class="details-btn" type="button">Buy now (demo)</button>
+      <div id="buyDetails" class="owner-box" role="status" hidden>
+        <h2>🎉 Congratulations!</h2>
+        <p class="congrats-line">You bought your own house (demo)</p>
+        <p><strong>House:</strong> <span id="boughtHouse"></span></p>
+        <p><strong>Owner:</strong> <span id="boughtOwner"></span></p>
+        <h3>Booking details</h3>
+        <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+        <p><strong>Buyer:</strong> <span id="boughtName"></span></p>
+        <p><strong>Email:</strong> <span id="boughtEmail"></span></p>
+        <p><strong>Phone:</strong> <span id="boughtPhone"></span></p>
+        <p><strong>Advance amount:</strong> ₹10,000 (dummy)</p>
+        <p><strong>Payment mode:</strong> Demo payment</p>
+        <p><strong>Status:</strong> Confirmed (demo only)</p>
+        <p class="demo-note">No house was booked and no money was paid.</p>
+      </div>
+      <p class="demo-note">Demo contact information — replace it with verified details for a real project.</p>
+    </section>
+  </div>
+  <div id="compareBar" class="compare-bar" hidden><span id="compareText"></span><button id="compareOpen" class="details-btn">Compare</button><button id="compareClear" class="save-btn">Clear</button></div>
+  <dialog id="compareBox"><form method="dialog"><button class="close-btn">✕ Close</button></form><div id="compareTable"></div></dialog>
+  <dialog id="ordersBox"><form method="dialog"><button class="close-btn">✕ Close</button></form><h3>Buyer details</h3><div id="ordersList"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
