@@ -139,8 +139,6 @@ body.blue { --ink:#e6f0ff; --muted:#93a7c4; --gold:#4da3ff; --green:#4da3ff; --c
 body.green { --ink:#e8f7ee; --muted:#94b5a2; --gold:#3ddc84; --green:#3ddc84; --cream:#07120c; --line:#1d4030; --card:#0d1d14; --card2:#11261a; --edge:#2a7350; --hover:#7eeeb0; }
 body.purple { --ink:#f3eaff; --muted:#ab99c4; --gold:#b98cff; --green:#b98cff; --cream:#100a1a; --line:#38265a; --card:#1a1129; --card2:#221636; --edge:#62429a; --hover:#d3b6ff; }
 
-/* ---- Cursor animation ---- */
-.cursor-ring { position:fixed; left:0; top:0; width:32px; height:32px; margin:-16px 0 0 -16px; border:2px solid var(--gold); border-radius:50%; pointer-events:none; z-index:20; opacity:0; transition:width .2s, height .2s, margin .2s, opacity .2s; }
-.cursor-ring.big { width:52px; height:52px; margin:-26px 0 0 -26px; }
-.click-wave { position:fixed; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--gold); pointer-events:none; z-index:20; animation:wave .5s ease-out forwards; }
-@keyframes wave { to { transform:scale(5); opacity:0; } }
+/* ---- Cursor animation: star trail ---- */
+.spark { position:fixed; translate:-50% -50%; color:var(--gold); text-shadow:0 0 8px var(--gold); line-height:1; pointer-events:none; z-index:20; animation:spark .7s ease-out forwards; }
+@keyframes spark { to { transform:translate(var(--dx), var(--dy)) rotate(180deg) scale(.2); opacity:0; } }

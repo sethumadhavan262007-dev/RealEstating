@@ -264,29 +264,29 @@ function showHouse() {
 showHouse();
 setInterval(() => { houseIndex = (houseIndex + 1) % houses.length; showHouse(); }, 3000);
 
-// ---- Cursor animation (mouse irukkura device-la mattum) ----
+// ---- Cursor animation: mouse pinnadi star trail (mouse irukkura device-la mattum) ----
 if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const ring = document.createElement("div");
-  ring.className = "cursor-ring";
-  document.body.append(ring);
-  let mx = 0, my = 0, x = 0, y = 0;
+  // oru star create panni, animation mudinjadhum remove pannum
+  const spark = (x, y, dx, dy, size) => {
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.textContent = "✦";
+    s.style.cssText = `left:${x}px; top:${y}px; font-size:${size}px; --dx:${dx}px; --dy:${dy}px`;
+    s.onanimationend = () => s.remove();
+    // dialog open-a irundha adhukkulla podanum, illana pinnadi marainjidum
+    (document.querySelector("dialog[open]") || document.body).append(s);
+  };
+  let last = 0;
   document.addEventListener("pointermove", e => {
-    mx = e.clientX; my = e.clientY;
-    ring.style.opacity = 1;
-    ring.classList.toggle("big", !!e.target.closest("a, button, select, input, .property-card"));
+    if (e.timeStamp - last < 40) return;
+    last = e.timeStamp;
+    spark(e.clientX, e.clientY, Math.random() * 30 - 15, 20 + Math.random() * 20, 10 + Math.random() * 10);
   });
-  document.documentElement.addEventListener("pointerleave", () => ring.style.opacity = 0);
+  // click panna stars vedikkum
   document.addEventListener("pointerdown", e => {
-    const wave = document.createElement("span");
-    wave.className = "click-wave";
-    wave.style.left = `${e.clientX}px`;
-    wave.style.top = `${e.clientY}px`;
-    document.body.append(wave);
-    setTimeout(() => wave.remove(), 500);
+    for (let k = 0; k < 8; k++) {
+      const a = k * Math.PI / 4;
+      spark(e.clientX, e.clientY, Math.cos(a) * 45, Math.sin(a) * 45, 16);
+    }
   });
-  (function follow() {
-    x += (mx - x) * 0.18; y += (my - y) * 0.18;
-    ring.style.transform = `translate(${x}px, ${y}px)`;
-    requestAnimationFrame(follow);
-  })();
 }
