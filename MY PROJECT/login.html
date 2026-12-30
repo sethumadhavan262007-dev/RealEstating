@@ -5,23 +5,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HomeFinder | Login</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .login-page{flex-wrap:wrap;gap:24px}
+    .show{width:min(560px,100%);text-align:center}
+    .show h2{font-size:20px;letter-spacing:0;margin-top:12px}
+    .hv-stage{position:relative;aspect-ratio:4/3;border:1px solid var(--gold);border-radius:9px;overflow:hidden}
+    .slide{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .8s,transform .8s}
+    .slide.on{opacity:1;transform:none}
+    .slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter .5s,transform .8s}
+    .lit img{filter:brightness(1)}
+    .open img{transform:scale(1.1)}
+    #credit a{color:inherit}
+    .nav{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px}
+    .nav button{border:0;background:var(--gold);color:#000;border-radius:50%;width:32px;height:32px;cursor:pointer}
+    .nav .dot{width:12px;height:12px;padding:0;opacity:.35}
+    .nav .dot.on{opacity:1}
+    .login-box .check{display:flex;align-items:center;gap:8px}
+    .login-box .check input{width:auto;margin:0}
+    @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:none}}
+  </style>
 </head>
 <body class="login-page">
+  <section class="show" aria-label="Tamil Nadu veedugal">
+    <div class="hv-stage" id="stage"></div>
+    <h2 id="caption"></h2>
+    <p class="demo-note" id="credit"></p>
+    <div class="nav" id="nav"><button type="button" id="prev" aria-label="Previous house">&#8249;</button><button type="button" id="next" aria-label="Next house">&#8250;</button></div>
+  </section>
+
   <form id="loginForm" class="login-box">
     <span class="brand">Home<span>Finder</span></span>
-    <p>Login to explore homes</p>
+    <p>Vanakkam! Login to explore homes</p>
     <label>Email <input id="email" type="email" required autocomplete="email"></label>
     <label>Password <input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+    <label class="check"><input id="showPass" type="checkbox"> Show password</label>
     <button class="details-btn" type="submit">Login</button>
     <p class="demo-note">Demo login: any email and a password of 6 or more characters.</p>
   </form>
   <script>
     // home page-la select panna color inga-yum varum
     try { document.body.classList.add(localStorage.getItem("theme") || "gold"); } catch (e) {}
-    document.getElementById("loginForm").addEventListener("submit", e => {
+
+    const $ = id => document.getElementById(id);
+    // Real photos: Wikimedia Commons. Own photo venumna file path maathunga, eg "images/veedu1.jpg"
+    // [caption, file name, photographer, licence]
+    const houses = [
+      ["Chettinad periya veedu","Chettinad_palatial_house.jpg","Yashima","CC BY-SA 2.0"],
+      ["Chettinad palace, Kanadukathan","Chettinad_palace_in_Karaikudi.jpg","Joelsuganth","CC BY-SA 3.0"],
+      ["Kanadukathan veedu","Kanadukathan-WUS04149.jpg","Rainer Halama","CC BY-SA 4.0"],
+      ["Chettinad veetu muttram","Chettinad_house_courtyard.jpg","Yashima","CC BY-SA 2.0"]
+    ];
+    const stage = $("stage");
+    houses.forEach(([name,file]) => {
+      const slide = document.createElement("div");
+      slide.className = "slide";
+      const img = new Image();
+      img.alt = name;
+      img.onerror = () => slide.textContent = "Photo load aagala (internet check pannunga)";
+      img.src = `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=1000`;
+      slide.append(img);
+      stage.append(slide);
+    });
+    let now = 0, timer;
+    const dots = houses.map((h,i) => {
+      const d = document.createElement("button");
+      d.type = "button"; d.className = "dot"; d.setAttribute("aria-label", h[0]);
+      d.onclick = () => go(i);
+      $("nav").insertBefore(d, $("next"));
+      return d;
+    });
+    function go(i){
+      now = (i + houses.length) % houses.length;
+      [...stage.children].forEach((s,n) => s.classList.toggle("on", n === now));
+      dots.forEach((d,n) => d.classList.toggle("on", n === now));
+      const [name,file,by,lic] = houses[now];
+      $("caption").textContent = name;
+      $("credit").innerHTML = `Photo: <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">${by}, ${lic}</a>`;
+      clearInterval(timer);
+      timer = setInterval(() => go(now + 1), 4000);
+    }
+    $("prev").onclick = () => go(now - 1);
+    $("next").onclick = () => go(now + 1);
+    go(0);
+
+    // email type pannina photo bright aagum, password 6 characters aana zoom aagum
+    $("email").oninput = e => stage.classList.toggle("lit", e.target.value !== "");
+    $("password").oninput = e => stage.classList.toggle("open", e.target.value.length >= 6);
+    $("showPass").onchange = e => $("password").type = e.target.checked ? "text" : "password";
+
+    $("loginForm").addEventListener("submit", e => {
       e.preventDefault();
       // password-a engayum save pannala
-      try { sessionStorage.setItem("user", document.getElementById("email").value); } catch (err) {}
+      try { sessionStorage.setItem("user", $("email").value); } catch (err) {}
       location.href = "index.html";
     });
   </script>
