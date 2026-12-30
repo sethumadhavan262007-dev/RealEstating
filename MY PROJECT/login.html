@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeFinder | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <form id="loginForm" class="login-box">
+    <span class="brand">Home<span>Finder</span></span>
+    <p>Login to explore homes</p>
+    <label>Email <input id="email" type="email" required autocomplete="email"></label>
+    <label>Password <input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+    <button class="details-btn" type="submit">Login</button>
+    <p class="demo-note">Demo login: any email and a password of 6 or more characters.</p>
+  </form>
+  <script>
+    // home page-la select panna color inga-yum varum
+    try { document.body.classList.add(localStorage.getItem("theme") || "gold"); } catch (e) {}
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      // password-a engayum save pannala
+      try { sessionStorage.setItem("user", document.getElementById("email").value); } catch (err) {}
+      location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

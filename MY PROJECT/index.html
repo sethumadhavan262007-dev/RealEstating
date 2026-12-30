@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HomeFinder | Real Estate Listings</title>
   <link rel="stylesheet" href="style.css">
+  <script>try { if (!sessionStorage.getItem("user")) location.replace("login.html"); } catch (e) {}</script>
 </head>
 <body>
   <header class="topbar">
     <div class="left"><button id="themeBtn" class="save-btn" type="button"></button><a class="brand" href="#">Home<span>Finder</span></a></div>
     <nav><a href="#listings">Properties</a><a href="#about">About</a></nav>
-    <button id="ordersBtn" class="save-btn" type="button">Details (0)</button>
+    <div class="left"><button id="ordersBtn" class="save-btn" type="button">Details (0)</button><button id="logoutBtn" class="save-btn" type="button">Logout</button></div>
   </header>
 
   <main>

@@ -142,3 +142,12 @@ body.purple { --ink:#f3eaff; --muted:#ab99c4; --gold:#b98cff; --green:#b98cff; -
 /* ---- Cursor animation: star trail ---- */
 .spark { position:fixed; translate:-50% -50%; color:var(--gold); text-shadow:0 0 8px var(--gold); line-height:1; pointer-events:none; z-index:20; animation:spark .7s ease-out forwards; }
 @keyframes spark { to { transform:translate(var(--dx), var(--dy)) rotate(180deg) scale(.2); opacity:0; } }
+
+/* ---- Login page ---- */
+.login-page { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+.login-box { width:100%; max-width:360px; background:var(--card); border:1px solid var(--gold); border-radius:9px; padding:30px; }
+.login-box .brand { display:block; text-align:center; font-size:30px; margin-bottom:8px; }
+.login-box p { text-align:center; color:var(--muted); font-size:13px; }
+.login-box label { display:block; margin:14px 0; font-size:13px; }
+.login-box input { display:block; width:100%; margin-top:5px; padding:11px; border:1px solid var(--line); border-radius:4px; background:transparent; color:var(--ink); }
+.login-box .details-btn { width:100%; margin-top:8px; padding:13px; }

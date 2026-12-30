@@ -290,3 +290,9 @@ if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motio
     }
   });
 }
+
+// ---- Logout ----
+$("logoutBtn").addEventListener("click", () => {
+  try { sessionStorage.removeItem("user"); } catch (e) {}
+  location.href = "login.html";
+});
